@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="auth-page">
+
+  <div class="auth-bg"></div>
+  <div class="auth-dots"></div>
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">T</div>
+      <span class="auth-logo-text">TaskFlow</span>
+    </div>
+
+    <h1 class="auth-title" id="auth-heading">Welcome back</h1>
+    <p class="auth-sub" id="auth-sub">Sign in to your workspace</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="auth-tab" id="tab-reg" onclick="switchTab('reg')">Register</button>
+    </div>
+
+    <div class="auth-error" id="auth-error"></div>
+
+    <div id="name-group" style="display:none">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="inp-name" type="text" placeholder="Your full name" />
+    </div>
+
+    <label class="form-label">Email</label>
+    <input class="form-input" id="inp-email" type="email" placeholder="you@example.com" />
+
+    <label class="form-label">Password</label>
+    <input class="form-input" id="inp-pass" type="password" placeholder="••••••••"
+      onkeydown="if(event.key==='Enter') handleAuth()" />
+
+    <button class="btn-primary" id="auth-btn" onclick="handleAuth()">Sign In</button>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

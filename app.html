@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TaskFlow – Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="app-page">
+
+  <div class="app-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="s-logo">
+        <div class="s-logo-icon">T</div>
+        <span class="s-logo-name">TaskFlow</span>
+      </div>
+
+      <div class="s-user">
+        <div class="s-avatar" id="s-avatar">U</div>
+        <div>
+          <div class="s-uname" id="s-uname">User</div>
+          <div class="s-uemail" id="s-uemail">user@example.com</div>
+        </div>
+      </div>
+
+      <span class="s-section-title">Views</span>
+      <nav class="s-nav">
+        <button class="s-item active" onclick="showPage('todo', this)">
+          <span class="s-icon">◈</span> Task List
+        </button>
+        <button class="s-item" onclick="showPage('tracker', this)">
+          <span class="s-icon">▦</span> 31-Day Tracker
+        </button>
+      </nav>
+
+      <span class="s-section-title">Categories</span>
+      <nav class="s-nav" id="cat-nav">
+        <button class="s-item" onclick="filterCat('all', this)">
+          <span class="s-icon">◈</span> All Tasks
+          <span class="s-count" id="cnt-all">0</span>
+        </button>
+        <button class="s-item" onclick="filterCat('work', this)">
+          <span class="s-dot" style="background:#5eead4"></span> Work
+          <span class="s-count" id="cnt-work">0</span>
+        </button>
+        <button class="s-item" onclick="filterCat('personal', this)">
+          <span class="s-dot" style="background:#7c6af7"></span> Personal
+          <span class="s-count" id="cnt-personal">0</span>
+        </button>
+        <button class="s-item" onclick="filterCat('health', this)">
+          <span class="s-dot" style="background:#34d399"></span> Health
+          <span class="s-count" id="cnt-health">0</span>
+        </button>
+        <button class="s-item" onclick="filterCat('other', this)">
+          <span class="s-dot" style="background:#8888a8"></span> Other
+          <span class="s-count" id="cnt-other">0</span>
+        </button>
+      </nav>
+
+      <button class="s-logout" onclick="logout()">↩ Sign Out</button>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main-content">
+
+      <!-- TASK LIST PAGE -->
+      <div class="page active" id="page-todo">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title" id="greeting">Good morning ✦</h1>
+            <p class="page-date" id="date-str"></p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card stat-purple">
+            <div class="stat-label">Total Tasks</div>
+            <div class="stat-value" id="st-total">0</div>
+            <div class="stat-sub">in your list</div>
+          </div>
+          <div class="stat-card stat-green">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="st-done">0</div>
+            <div class="stat-sub">tasks done</div>
+          </div>
+          <div class="stat-card stat-coral">
+            <div class="stat-label">Remaining</div>
+            <div class="stat-value" id="st-left">0</div>
+            <div class="stat-sub">to finish</div>
+          </div>
+          <div class="stat-card stat-amber">
+            <div class="stat-label">Progress</div>
+            <div class="stat-value" id="st-rate">0%</div>
+            <div class="stat-sub">completion</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+
+        <!-- Add Task -->
+        <div class="add-bar">
+          <input class="add-input" id="task-input" placeholder="Add a new task..."
+            onkeydown="if(event.key==='Enter') addTask()" />
+          <select class="add-select" id="task-cat">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="other">Other</option>
+          </select>
+          <select class="add-select" id="task-prio">
+            <option value="high">🔴 High</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+          <input class="add-select" type="time" id="task-start" value="09:00" />
+          <span class="time-sep">to</span>
+          <input class="add-select" type="time" id="task-end" value="10:00" />
+          <button class="btn-add" onclick="addTask()">+ Add Task</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-row">
+          <button class="filter-chip active" onclick="filterStatus('all', this)">All</button>
+          <button class="filter-chip" onclick="filterStatus('active', this)">Active</button>
+          <button class="filter-chip" onclick="filterStatus('done', this)">Completed</button>
+          <button class="filter-chip" onclick="filterStatus('high', this)">🔴 High Priority</button>
+          <input class="search-input" id="search-inp" placeholder="Search tasks..."
+            oninput="searchTasks(this.value)" />
+        </div>
+
+        <div class="task-list" id="task-list"></div>
+      </div>
+
+      <!-- 31-DAY TRACKER PAGE -->
+      <div class="page" id="page-tracker">
+        <div class="tracker-header">
+          <div>
+            <h1 class="page-title">31-Day Tracker</h1>
+            <p class="page-date">Tick each day you complete a task — track your streaks!</p>
+          </div>
+          <div class="month-nav">
+            <button class="mnav-btn" onclick="changeMonth(-1)">‹</button>
+            <span class="month-label" id="month-label">Month Year</span>
+            <button class="mnav-btn" onclick="changeMonth(1)">›</button>
+          </div>
+        </div>
+
+        <!-- Add Habit directly in tracker -->
+        <div class="add-habit-bar">
+          <div class="habit-form-row">
+            <div class="fgroup">
+              <label class="form-label">Habit / Task Name</label>
+              <input class="add-input" id="habit-input" placeholder="e.g. Morning run, Read 30 mins..." style="margin:0" />
+            </div>
+            <div class="fgroup fgroup-sm">
+              <label class="form-label">Category</label>
+              <select class="add-select" id="habit-cat">
+                <option value="health">Health</option>
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="fgroup fgroup-sm">
+              <label class="form-label">From</label>
+              <input class="add-select" type="time" id="habit-start" value="06:00" />
+            </div>
+            <div class="fgroup fgroup-sm">
+              <label class="form-label">To</label>
+              <input class="add-select" type="time" id="habit-end" value="07:00" />
+            </div>
+            <button class="btn-add" onclick="addHabit()" style="align-self:flex-end">+ Add Habit</button>
+          </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="tracker-table-wrap">
+          <table class="tracker-table" id="tracker-table">
+            <thead id="tracker-head"></thead>
+            <tbody id="tracker-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
